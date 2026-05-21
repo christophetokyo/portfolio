@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yiming Zhang — Portfolio</title>
+<meta name="description" content="Trilingual content & video producer based in Tokyo. AI-integrated production, multilingual storytelling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F3EB;
+  --paper-soft:#FCFAF4;
+  --ink:#2E2A26;
+  --ink-soft:#4A453F;
+  --accent:#5C4A3A;
+  --tan:#A89070;
+  --tan-soft:#C9B59A;
+  --rule:#D8D2C8;
+  --subtle:#7A726A;
+  --terracotta:#9A6B4F;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Inter",-apple-system,sans-serif;
+  font-weight:400;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;
+  padding:80px 32px 100px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* Mesh dot atmosphere — quiet, only on hero */
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(168,144,112,0.18) 0%, transparent 35%),
+    radial-gradient(circle at 80% 60%, rgba(154,107,79,0.12) 0%, transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(168,144,112,0.10) 0%, transparent 30%);
+  pointer-events:none;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:radial-gradient(circle, rgba(92,74,58,0.10) 1px, transparent 1px);
+  background-size:28px 28px;
+  opacity:0.45;
+  pointer-events:none;
+  mask-image:radial-gradient(ellipse at center, black 30%, transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+.hero-inner{
+  position:relative;
+  z-index:2;
+  max-width:1100px;
+  margin:0 auto;
+  width:100%;
+  display:grid;
+  grid-template-columns:1fr 320px;
+  gap:64px;
+  align-items:center;
+}
+
+.kicker{
+  font-family:"Inter",sans-serif;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.32em;
+  color:var(--tan);
+  font-weight:600;
+  margin-bottom:24px;
+  opacity:0;
+  animation:rise .9s ease .1s forwards;
+}
+.kicker .dot{
+  display:inline-block;
+  width:5px;height:5px;
+  background:var(--tan);
+  border-radius:50%;
+  vertical-align:middle;
+  margin:0 14px;
+  transform:translateY(-2px);
+}
+
+.hero h1{
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(48px, 7vw, 84px);
+  font-weight:400;
+  line-height:1.02;
+  color:var(--accent);
+  letter-spacing:-0.015em;
+  margin-bottom:14px;
+  opacity:0;
+  animation:rise 1s ease .2s forwards;
+}
+.hero h1 em{
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  font-weight:300;
+  color:var(--terracotta);
+}
+
+.hero-sub{
+  font-family:"Fraunces",serif;
+  font-size:19px;
+  font-weight:400;
+  color:var(--ink-soft);
+  line-height:1.55;
+  max-width:480px;
+  margin-bottom:28px;
+  opacity:0;
+  animation:rise 1s ease .35s forwards;
+}
+
+.langs{
+  display:flex;
+  gap:0;
+  font-family:"Inter",sans-serif;
+  font-size:12px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--subtle);
+  font-weight:500;
+  opacity:0;
+  animation:rise 1s ease .5s forwards;
+}
+.langs span{padding-right:18px;margin-right:18px;border-right:1px solid var(--rule)}
+.langs span:last-child{border-right:none;padding-right:0;margin-right:0}
+.langs span b{color:var(--ink);font-weight:600}
+
+.portrait-frame{
+  position:relative;
+  justify-self:end;
+  opacity:0;
+  animation:rise 1.2s ease .4s forwards;
+}
+.portrait-frame::before{
+  content:"";
+  position:absolute;
+  inset:-12px -12px 12px 12px;
+  border:1px solid var(--tan-soft);
+  border-radius:2px;
+  z-index:0;
+}
+.portrait{
+  position:relative;
+  width:300px;
+  height:300px;
+  object-fit:cover;
+  border-radius:2px;
+  filter:saturate(0.92) contrast(1.02);
+  z-index:1;
+  display:block;
+}
+
+/* Mesh-dot fade divider between sections */
+.dot-divider{
+  position:relative;
+  height:80px;
+  margin-top:-40px;
+  pointer-events:none;
+  background-image:radial-gradient(circle, rgba(168,144,112,0.55) 1px, transparent 1px);
+  background-size:18px 18px;
+  background-position:center;
+  mask-image:linear-gradient(to bottom, transparent 0%, black 50%, transparent 100%);
+  -webkit-mask-image:linear-gradient(to bottom, transparent 0%, black 50%, transparent 100%);
+  opacity:0.7;
+}
+
+/* ============ ABOUT ============ */
+.about{
+  padding:120px 32px 100px;
+  background:var(--paper);
+  position:relative;
+}
+.about-inner{
+  max-width:760px;
+  margin:0 auto;
+}
+.section-label{
+  font-family:"Inter",sans-serif;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.32em;
+  color:var(--tan);
+  font-weight:600;
+  margin-bottom:28px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.section-label::before{
+  content:"";
+  width:24px;
+  height:1px;
+  background:var(--tan);
+}
+.about h2{
+  font-family:"Cormorant Garamond",serif;
+  font-size:42px;
+  font-weight:400;
+  line-height:1.15;
+  color:var(--accent);
+  margin-bottom:36px;
+  letter-spacing:-0.01em;
+}
+.about h2 em{font-style:italic;color:var(--terracotta);font-weight:300}
+.about p{
+  font-family:"Fraunces",serif;
+  font-size:18px;
+  font-weight:400;
+  line-height:1.7;
+  color:var(--ink-soft);
+  margin-bottom:18px;
+}
+.about p strong{color:var(--accent);font-weight:500}
+
+/* ============ WORK ============ */
+.work{
+  padding:80px 32px 100px;
+  background:var(--paper-soft);
+  position:relative;
+}
+.work-inner{
+  max-width:1100px;
+  margin:0 auto;
+}
+.work h2{
+  font-family:"Cormorant Garamond",serif;
+  font-size:42px;
+  font-weight:400;
+  color:var(--accent);
+  margin-bottom:8px;
+  letter-spacing:-0.01em;
+}
+.work h2 em{font-style:italic;color:var(--terracotta);font-weight:300}
+.work-intro{
+  font-family:"Fraunces",serif;
+  font-size:16px;
+  color:var(--subtle);
+  font-style:italic;
+  margin-bottom:60px;
+  max-width:520px;
+  line-height:1.6;
+}
+
+.project{
+  display:grid;
+  grid-template-columns:1.05fr 1fr;
+  gap:48px;
+  margin-bottom:80px;
+  align-items:start;
+}
+.project:last-child{margin-bottom:0}
+.project.reverse{grid-template-columns:1fr 1.05fr}
+.project.reverse .project-visual{order:2}
+.project.reverse .project-info{order:1}
+
+.project-visual{
+  position:relative;
+}
+.video-thumb{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/9;
+  border-radius:3px;
+  overflow:hidden;
+  background:var(--ink);
+  display:block;
+  transition:transform .5s ease, box-shadow .5s ease;
+  text-decoration:none;
+}
+.video-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .8s ease;
+}
+.video-thumb:hover{
+  transform:translateY(-2px);
+  box-shadow:0 24px 50px -20px rgba(46,42,38,0.35);
+}
+.video-thumb:hover img{transform:scale(1.04)}
+.video-thumb::after{
+  content:"";
+  position:absolute;
+  top:50%;left:50%;
+  width:64px;height:64px;
+  margin:-32px 0 0 -32px;
+  background:rgba(247,243,235,0.92);
+  border-radius:50%;
+  z-index:2;
+  transition:background .3s ease;
+}
+.video-thumb::before{
+  content:"";
+  position:absolute;
+  top:50%;left:50%;
+  width:0;height:0;
+  margin:-10px 0 0 -5px;
+  border-left:16px solid var(--accent);
+  border-top:10px solid transparent;
+  border-bottom:10px solid transparent;
+  z-index:3;
+  transition:border-left-color .3s ease;
+}
+.video-thumb:hover::after{background:var(--accent)}
+.video-thumb:hover::before{border-left-color:var(--paper)}
+
+.thumb-stack{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:10px;
+}
+.thumb-stack .video-thumb{
+  border-radius:3px;
+}
+.thumb-stack .video-thumb::after{
+  width:42px;height:42px;
+  margin:-21px 0 0 -21px;
+}
+.thumb-stack .video-thumb::before{
+  margin:-7px 0 0 -3px;
+  border-left:10px solid var(--accent);
+  border-top:7px solid transparent;
+  border-bottom:7px solid transparent;
+}
+
+.project-info{padding-top:8px}
+.project-num{
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  font-size:14px;
+  color:var(--tan);
+  margin-bottom:8px;
+  letter-spacing:0.06em;
+}
+.project-num::before{
+  content:"●";
+  color:var(--tan);
+  margin-right:8px;
+  font-size:8px;
+  vertical-align:middle;
+  font-style:normal;
+}
+.project h3{
+  font-family:"Cormorant Garamond",serif;
+  font-size:30px;
+  font-weight:500;
+  line-height:1.2;
+  color:var(--accent);
+  margin-bottom:14px;
+  letter-spacing:-0.01em;
+}
+.project-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:0;
+  font-family:"Inter",sans-serif;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.16em;
+  color:var(--subtle);
+  margin-bottom:20px;
+}
+.project-meta span{
+  padding-right:14px;
+  margin-right:14px;
+  border-right:1px solid var(--rule);
+}
+.project-meta span:last-child{border-right:none}
+.project p{
+  font-family:"Fraunces",serif;
+  font-size:16px;
+  line-height:1.7;
+  color:var(--ink-soft);
+  margin-bottom:18px;
+}
+.tag-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:20px;
+}
+.tag{
+  font-family:"Inter",sans-serif;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.12em;
+  color:var(--tan);
+  border:1px solid var(--rule);
+  padding:5px 11px;
+  border-radius:2px;
+  font-weight:500;
+}
+.tag.feature{
+  color:var(--terracotta);
+  border-color:var(--tan-soft);
+  background:rgba(154,107,79,0.05);
+}
+
+/* ============ INTERESTS ============ */
+.interests{
+  padding:100px 32px;
+  background:var(--paper);
+  position:relative;
+}
+.interests-inner{
+  max-width:1100px;
+  margin:0 auto;
+}
+.interests h2{
+  font-family:"Cormorant Garamond",serif;
+  font-size:42px;
+  font-weight:400;
+  color:var(--accent);
+  margin-bottom:60px;
+  letter-spacing:-0.01em;
+}
+.interests h2 em{font-style:italic;color:var(--terracotta);font-weight:300}
+
+.interest-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+.interest{
+  padding:36px 32px;
+  background:var(--paper-soft);
+  border-radius:3px;
+  position:relative;
+  border:1px solid var(--rule);
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.interest:hover{
+  transform:translateY(-3px);
+  box-shadow:0 18px 40px -20px rgba(46,42,38,0.2);
+}
+.interest-icon{
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  font-size:13px;
+  color:var(--tan);
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  font-weight:500;
+  margin-bottom:14px;
+}
+.interest-icon::before{
+  content:"●";
+  margin-right:10px;
+  color:var(--tan);
+  font-size:7px;
+  vertical-align:middle;
+  font-style:normal;
+}
+.interest h3{
+  font-family:"Cormorant Garamond",serif;
+  font-size:26px;
+  font-weight:500;
+  color:var(--accent);
+  margin-bottom:14px;
+  line-height:1.25;
+  letter-spacing:-0.005em;
+}
+.interest p{
+  font-family:"Fraunces",serif;
+  font-size:15.5px;
+  line-height:1.65;
+  color:var(--ink-soft);
+  margin-bottom:18px;
+}
+.interest a.link{
+  font-family:"Inter",sans-serif;
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:0.14em;
+  color:var(--terracotta);
+  text-decoration:none;
+  font-weight:600;
+  border-bottom:1px solid var(--tan-soft);
+  padding-bottom:2px;
+  transition:color .25s ease, border-color .25s ease;
+}
+.interest a.link:hover{
+  color:var(--accent);
+  border-bottom-color:var(--accent);
+}
+.interest a.link::after{
+  content:" →";
+  font-family:"Inter",sans-serif;
+  margin-left:4px;
+}
+
+/* ============ CONTACT ============ */
+.contact{
+  padding:120px 32px 100px;
+  background:var(--paper-soft);
+  position:relative;
+  text-align:center;
+}
+.contact-inner{
+  max-width:680px;
+  margin:0 auto;
+  position:relative;
+  z-index:2;
+}
+.contact h2{
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(40px,5.5vw,60px);
+  font-weight:400;
+  color:var(--accent);
+  margin-bottom:8px;
+  line-height:1.1;
+  letter-spacing:-0.015em;
+}
+.contact h2 em{font-style:italic;color:var(--terracotta);font-weight:300}
+.contact-sub{
+  font-family:"Fraunces",serif;
+  font-size:17px;
+  color:var(--ink-soft);
+  margin-bottom:40px;
+  font-style:italic;
+}
+.contact-links{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  align-items:center;
+  margin-bottom:50px;
+}
+.contact-links a{
+  font-family:"Inter",sans-serif;
+  font-size:14px;
+  color:var(--accent);
+  text-decoration:none;
+  letter-spacing:0.04em;
+  border-bottom:1px solid var(--tan-soft);
+  padding-bottom:3px;
+  transition:color .25s ease, border-color .25s ease;
+  font-weight:500;
+}
+.contact-links a:hover{color:var(--terracotta);border-bottom-color:var(--terracotta)}
+.contact-links a .label{
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  color:var(--subtle);
+  margin-right:14px;
+  font-weight:400;
+  letter-spacing:0;
+}
+
+/* Soft contact background mesh */
+.contact::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:radial-gradient(circle, rgba(92,74,58,0.08) 1px, transparent 1px);
+  background-size:32px 32px;
+  opacity:0.5;
+  pointer-events:none;
+  mask-image:radial-gradient(ellipse at center, black 25%, transparent 70%);
+  -webkit-mask-image:radial-gradient(ellipse at center, black 25%, transparent 70%);
+}
+
+footer{
+  text-align:center;
+  padding:30px 32px 40px;
+  background:var(--paper-soft);
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  font-size:13px;
+  color:var(--subtle);
+  border-top:1px solid var(--rule);
+}
+
+/* Animations */
+@keyframes rise{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Reveal on scroll */
+.reveal{
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity .9s ease, transform .9s ease;
+}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* Responsive */
+@media (max-width:880px){
+  .hero{padding:48px 24px 60px}
+  .hero-inner{grid-template-columns:1fr;gap:48px}
+  .portrait-frame{justify-self:start}
+  .portrait{width:240px;height:240px}
+  .about,.work,.interests,.contact{padding-left:24px;padding-right:24px}
+  .about{padding-top:80px;padding-bottom:70px}
+  .work{padding-top:70px;padding-bottom:80px}
+  .interests{padding-top:80px;padding-bottom:80px}
+  .contact{padding-top:90px;padding-bottom:80px}
+  .project{grid-template-columns:1fr;gap:28px;margin-bottom:60px}
+  .project.reverse{grid-template-columns:1fr}
+  .project.reverse .project-visual{order:1}
+  .project.reverse .project-info{order:2}
+  .interest-grid{grid-template-columns:1fr;gap:24px}
+  .about h2,.work h2,.interests h2{font-size:34px}
+  .project h3{font-size:24px}
+  .hero h1{line-height:1.05}
+  .langs{flex-wrap:wrap;gap:8px 0}
+}
+@media (max-width:480px){
+  .hero h1{font-size:42px}
+  .hero-sub{font-size:17px}
+  .langs span{font-size:11px;padding-right:12px;margin-right:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="kicker">Tokyo<span class="dot"></span>Producer &amp; Content Creator</div>
+      <h1>Yiming <em>Zhang</em></h1>
+      <p class="hero-sub">A trilingual content &amp; video producer crafting stories that travel across languages — with care, curiosity, and a fluent hand on AI-integrated production.</p>
+      <div class="langs">
+        <span><b>日本語</b> · Business</span>
+        <span><b>English</b> · Fluent</span>
+        <span><b>中文</b> · Native</span>
+      </div>
+    </div>
+    <div class="portrait-frame">
+      <img class="portrait" src="portrait.jpeg" alt="Yiming Zhang">
+    </div>
+  </div>
+</section>
+
+<!-- Quiet mesh-dot divider between sections -->
+<div class="dot-divider" aria-hidden="true"></div>
+
+<!-- ============ ABOUT ============ -->
+<section class="about">
+  <div class="about-inner reveal">
+    <div class="section-label">About</div>
+    <h2>Three languages, one <em>through-line</em>.</h2>
+    <p>Born in China, schooled in the UK, settled in Tokyo since 2018. I used to work at a top international school here; these days I run my one-person creative studio, <strong>Studio Link</strong>, making content that has to land across languages — usually with a fluent hand on AI-integrated production.</p>
+    <p>Off the clock I'm a father of two little princesses, a passionate coffee nerd, and a beginner camper still figuring out the tent. I'm most useful when a project sits at the seam between languages, between cultures, or between traditional craft and AI-fluent workflows. Those seams are where I do my best thinking.</p>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="work">
+  <div class="work-inner">
+    <div class="reveal">
+      <div class="section-label">Selected Work</div>
+      <h2>Recent <em>projects</em></h2>
+      <p class="work-intro">A handful of pieces shared with client consent. There's more behind the curtain — happy to walk through additional work on a call.</p>
+    </div>
+
+    <!-- PROJECT 01: STEAM Fair -->
+    <article class="project reveal">
+      <div class="project-visual">
+        <a class="video-thumb" href="https://youtu.be/ThsuVsl3fz4" target="_blank" rel="noopener" aria-label="Watch the STEAM Fair promotional video">
+          <img src="https://img.youtube.com/vi/ThsuVsl3fz4/maxresdefault.jpg" alt="Laurus STEAM Fair 2026" loading="lazy">
+        </a>
+      </div>
+      <div class="project-info">
+        <div class="project-num">Project 01</div>
+        <h3>Laurus STEAM Fair 2026 — Promotional Film</h3>
+        <div class="project-meta">
+          <span>Laurus International School</span>
+          <span>2026</span>
+          <span>End-to-end AI Production</span>
+        </div>
+        <p>An upcoming event themed around <em>Space &amp; AI</em>, with a tight constraint: no real photos or footage of teachers or students, plus an original soundtrack matching the theme. Hunting for the right royalty-free music alone could have eaten the timeline.</p>
+        <p>I proposed an entirely AI-generated production: still keyframes in <strong>Nano Banana</strong>, motion in <strong>Kling</strong>, and a custom theme song composed in <strong>Suno</strong>. The result landed beyond the client's expectations — and saved everyone a week of compromise.</p>
+        <div class="tag-row">
+          <span class="tag feature">AI-Generated</span>
+          <span class="tag">Direction</span>
+          <span class="tag">Editing</span>
+          <span class="tag">Original Score</span>
+          <span class="tag">Creative Strategy</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJECT 02: Moi Education -->
+    <article class="project reverse reveal">
+      <div class="project-visual">
+        <a class="video-thumb" href="https://youtu.be/23x08RtSbzE" target="_blank" rel="noopener" aria-label="Watch a Moi Education interview video">
+          <img src="https://img.youtube.com/vi/23x08RtSbzE/maxresdefault.jpg" alt="Moi Education interview video" loading="lazy">
+        </a>
+        <div class="thumb-stack">
+          <a class="video-thumb" href="https://youtu.be/yGOGpwN9B5Y" target="_blank" rel="noopener" aria-label="Watch another Moi Education interview">
+            <img src="https://img.youtube.com/vi/yGOGpwN9B5Y/hqdefault.jpg" alt="Moi Education interview" loading="lazy">
+          </a>
+          <a class="video-thumb" href="https://youtube.com/shorts/LZ7BjY-XuGs" target="_blank" rel="noopener" aria-label="Watch a Moi Education Short">
+            <img src="https://img.youtube.com/vi/LZ7BjY-XuGs/hqdefault.jpg" alt="Moi Education Short" loading="lazy">
+          </a>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-num">Project 02</div>
+        <h3>Moi Education — Interview Series</h3>
+        <div class="project-meta">
+          <span>Moi Education / Passporters</span>
+          <span>Ongoing</span>
+          <span>Long-form &amp; Shorts</span>
+        </div>
+        <p>An ongoing collaboration producing content that supports Japanese students chasing their dreams abroad — interviews, stories, and practical know-how, published across YouTube, Instagram, and TikTok. I receive raw footage and handle the full post-production pipeline.</p>
+        <p>Editing, subtitling (often across languages), transitions and motion graphics, VFX and SFX, music selection, and final mastering — built into a consistent visual language across both long-form features and short-form social cuts.</p>
+        <div class="tag-row">
+          <span class="tag">Editing</span>
+          <span class="tag">Subtitling</span>
+          <span class="tag">Motion Graphics</span>
+          <span class="tag">VFX · SFX</span>
+          <span class="tag">Multi-format Delivery</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ INTERESTS ============ -->
+<section class="interests">
+  <div class="interests-inner">
+    <div class="reveal">
+      <div class="section-label">Off the Clock</div>
+      <h2>Where I spend the <em>rest</em> of my attention.</h2>
+    </div>
+    <div class="interest-grid">
+      <div class="interest reveal">
+        <div class="interest-icon">Specialty Coffee</div>
+        <h3>Home barista, amateur roaster.</h3>
+        <p>I roast on a Nucleus Link sample roaster and keep a notebook of profiles, origins, and tasting notes. Built a small index page to help me (and curious friends) think through how different beans behave under different brewing methods — turns out Claude is a patient roasting coach.</p>
+        <a class="link" href="https://christophetokyo.github.io/coffee_bean_index/" target="_blank" rel="noopener">Coffee Bean Index</a>
+      </div>
+      <div class="interest reveal">
+        <div class="interest-icon">DTM · A Past Chapter</div>
+        <h3>Once a self-taught composer.</h3>
+        <p>For years I wrote indie tracks in Logic Pro — late nights, headphones, no plan. Time and circumstances have pulled me away from it; the Audius page now stands as a quiet monument to that fire, and maybe a promise to myself to come back to it one day.</p>
+        <a class="link" href="https://audius.co/chriztophe1" target="_blank" rel="noopener">Visit the Archive</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact">
+  <div class="contact-inner reveal">
+    <div class="section-label" style="justify-content:center">Say Hello</div>
+    <h2>Let's <em>talk</em>.</h2>
+    <p class="contact-sub">Welcome, like-minded passionate pals.</p>
+    <div class="contact-links">
+      <a href="mailto:christophe.tokyo@gmail.com"><span class="label">Email</span>christophe.tokyo@gmail.com</a>
+      <a href="https://linkedin.com/in/yiming-zhang-0a4b73161" target="_blank" rel="noopener"><span class="label">LinkedIn</span>yiming-zhang-0a4b73161</a>
+    </div>
+  </div>
+</section>
+
+<footer>© Yiming Zhang · Tokyo · 2026</footer>
+
+<script>
+// Reveal-on-scroll
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+
+</body>
+</html>
